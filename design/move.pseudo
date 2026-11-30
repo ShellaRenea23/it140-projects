@@ -1,25 +1,64 @@
-# Project One Move-Between-Rooms Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: conceptual support for M6; movement design for M7
-#
-# Review the course-provided movement flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
+// Initialize game state and room connections matching game_map.drawio
+SET rooms = {
+    "Lobby": {"North": "Security Checkpoint"},
+    "Security Checkpoint": {"South": "Lobby", "East": "Server Room", "item": "Keycard"},
+    "Server Room": {"West": "Security Checkpoint", "North": "R&D Lab", "East": "Maintenance Shaft", "South": "Executive Lounge", "item": "Decryptor"},
+    "R&D Lab": {"South": "Server Room", "item": "EMP Grenade"},
+    "Maintenance Shaft": {"West": "Server Room", "item": "Plasma Torch"},
+    "Executive Lounge": {"North": "Server Room", "South": "Armory", "item": "Biometric Spoofer"},
+    "Armory": {"North": "Executive Lounge", "East": "Command Center", "item": "Admin Override Chip"},
+    "Command Center": {"West": "Armory", "villain": "Director Vance"}
+}
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+SET current_room = "Lobby"
+SET inventory = []
+SET total_items = 6
+SET game_running = True
 
-# TODO 2: Prompt for and receive the player's movement command.
+// Main gameplay loop
+WHILE game_running == True DO
+    // Display current status to the player
+    OUTPUT "You are in the " + current_room
+    OUTPUT "Inventory: " + inventory
+    IF "item" IN rooms[current_room] THEN
+        OUTPUT "You see a " + rooms[current_room]["item"]
+    END IF
+    OUTPUT "----------------------"
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+    // 1. Prompt player for input and standardize formatting
+    OUTPUT "Enter your move (e.g., 'go North', 'go South', 'go East', 'go West'): "
+    INPUT user_input
+    SPLIT user_input INTO words (action, direction)
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+    // 2. Validate command action
+    IF action == "go" THEN
+        // 3. Validate if direction is one of the four allowed directions
+        IF direction IN ["North", "South", "East", "West"] THEN
+            // 4. Validate if that direction is connected to the current room
+            IF direction IN rooms[current_room] THEN
+                // Valid move: update current room and display result
+                SET current_room = rooms[current_room][direction]
+                OUTPUT "You moved " + direction + " into the " + current_room + "."
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
-
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+                // Check win/loss condition if player enters the villain room
+                IF current_room == "Command Center" THEN
+                    IF LENGTH(inventory) == total_items THEN
+                        OUTPUT "You used all 6 tools to shut down the AI and defeat Director Vance! You win!"
+                    ELSE
+                        OUTPUT "Director Vance caught you without all the tools! Game Over."
+                    END IF
+                    SET game_running = False
+                END IF
+            ELSE
+                // Valid direction keyword, but no room exists in that direction
+                OUTPUT "You can't go that way! There is a wall to the " + direction + "."
+            END IF
+        ELSE
+            // Player entered something other than North, South, East, or West
+            OUTPUT "Invalid direction. Please enter North, South, East, or West."
+        END IF
+    ELSE
+        // Player entered an invalid command keyword
+        OUTPUT "Invalid command. Please use 'go [direction]'."
+    END IF
+END WHILE
