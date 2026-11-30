@@ -7,58 +7,52 @@
 
 **Theme:**
 
-TODO: Name and briefly describe your game's theme.
+*Cyber-Heist: Mainframe Meltdown* is a sci-fi cyberpunk adventure set inside a high-security corporate skyscraper.
 
 **Storyline:**
 
-TODO: In one short paragraph, explain the setting, the player's goal, the items
-the player must gather, and the threat created by the villain.
+Set inside the guarded OmniCorp Tower, you play as a rogue netrunner infiltrating the facility to stop Director Vance before he unleashes a rogue AI capable of shutting down the city's power grid. To survive and shut down the mainframe, you must explore the building to gather six specialized hacking tools and security bypasses—a Keycard, Decryptor, EMP Grenade, Biometric Spoofer, Plasma Torch, and Admin Override Chip—before entering the Command Center. If you confront Director Vance without all six items in your inventory, his automated defenses will neutralize you and you will lose the game.
 
 ## Rooms
 
 Project One requires a minimum of eight rooms.
 
-1. TODO: Start room
-2. TODO: Room
-3. TODO: Room
-4. TODO: Room
-5. TODO: Room
-6. TODO: Room
-7. TODO: Room
-8. TODO: Villain room
-
-Add more rooms if your design needs them.
+1. Lobby (Start room)
+2. Security Checkpoint
+3. Server Room
+4. R&D Lab
+5. Maintenance Shaft
+6. Executive Lounge
+7. Armory
+8. Command Center (Villain room)
 
 ## Items
 
 With the minimum eight-room design, Project One requires at least six items.
 Every room except the start room and villain room must contain one item.
 
-1. TODO: Item
-2. TODO: Item
-3. TODO: Item
-4. TODO: Item
-5. TODO: Item
-6. TODO: Item
-
-If you add rooms beyond the minimum, add an item for every additional room
-except the start room and villain room.
+1. Keycard (located in Security Checkpoint)
+2. Decryptor (located in Server Room)
+3. EMP Grenade (located in R&D Lab)
+4. Plasma Torch (located in Maintenance Shaft)
+5. Biometric Spoofer (located in Executive Lounge)
+6. Admin Override Chip (located in Armory)
 
 ## Villain
 
-TODO: Identify and briefly describe the villain.
+**Director Vance:** The ruthless Chief Technology Officer of OmniCorp who controls the central Command Center and plans to trigger a citywide blackout using his rogue AI.
 
 ## Storyboard and Map Check
 
 Before submitting, compare this storyboard with `game_map.drawio`.
 
-* [ ] I included eight (8) rooms.
-* [ ] I included six (6) collectable items.
-* [ ] The start room has no item.
-* [ ] The villain room has no item.
-* [ ] Every room except the start room and villain room contains one item.
-* [ ] Room, item, and villain names match my map.
-* [ ] The map allows the player to collect all required items before the
+* [x] I included eight (8) rooms.
+* [x] I included six (6) collectable items.
+* [x] The start room has no item.
+* [x] The villain room has no item.
+* [x] Every room except the start room and villain room contains one item.
+* [x] Room, item, and villain names match my map.
+* [x] The map allows the player to collect all required items before the
   villain is encountered.
 
 ## Project Two Handoff
