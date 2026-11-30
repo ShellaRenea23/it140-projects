@@ -1,33 +1,31 @@
-# Project One Get-Item Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: get-item and inventory design for M7 Project Two
-#
-# Review the course-provided get-item flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, SET, ADD, or similar terms.
+// Runs inside the main game loop when the player wants to collect an item
+// Assumes current_room, inventory, and rooms dictionary are already initialized
 
-START get_item
+// 1. Prompt player for input and parse command
+OUTPUT "Enter your command (e.g., 'get Keycard' or 'go North'): "
+INPUT user_input
+SPLIT user_input INTO words (action, item_name)
 
-    # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
-
-    # TODO 2: Prompt for and receive the player's get-item command.
-
-    # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
-
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
-
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
-
-    # TODO 6: Show how the process returns to or continues the larger gameplay
-    # loop after the command is handled.
-
-END get_item
-
-
-# References
-
+// 2. Check if the player entered the 'get' command
+IF action == "get" THEN
+    // 3. Validate whether the current room has an uncollected item
+    IF "item" IN rooms[current_room] THEN
+        // 4. Validate whether the player entered the exact item located in this room
+        IF item_name == rooms[current_room]["item"] THEN
+            // Valid item: add to inventory, remove from room, and notify player
+            ADD item_name TO inventory
+            REMOVE "item" FROM rooms[current_room]
+            OUTPUT item_name + " has been retrieved and added to your inventory!"
+            OUTPUT "Current Inventory: " + inventory
+        ELSE
+            // Invalid item: player typed an item name that does not match what is in the room
+            OUTPUT "Can't get " + item_name + "! That item is not in this room."
+        END IF
+    ELSE
+        // Room has no item (e.g., Lobby, Command Center, or item was already picked up)
+        OUTPUT "There are no items to collect in this room."
+    END IF
+ELSE
+    // Player entered an invalid command keyword
+    OUTPUT "Invalid command. Please enter 'get [item]' or 'go [direction]'."
+END IF
